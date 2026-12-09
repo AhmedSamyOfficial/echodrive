@@ -9,6 +9,15 @@ jobs:
         run: cmake -S . -B build
       - name: Build
         run: cmake --build build --config Release
+      - name: Verify the executable starts
+        shell: pwsh
+        run: |
+          $exe = "build/Release/echodrive.exe"
+          if (-not (Test-Path $exe)) { throw "echodrive.exe was not produced" }
+          $version = & $exe --version
+          if ($LASTEXITCODE -ne 0) { throw "echodrive.exe --version exited with $LASTEXITCODE" }
+          Write-Host "Reported version: $version"
+          if ($version -notmatch '^EchoDrive ') { throw "unexpected version output: $version" }
       - name: Stage runtime audio assets
         shell: bash
         run: |

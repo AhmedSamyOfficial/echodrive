@@ -30,4 +30,4 @@ The source is public for visibility but proprietary. `LICENSE` grants no reuse, 
 
 ## License
 
-Source code is MIT licensed. Third-party and audio assets retain their own licenses; see the asset notices before redistribution.
+The source is proprietary and all rights reserved; `LICENSE` and `NOTICE.md` are the governing documents. The repository is source-visible only, and public visibility grants no right to copy, reuse, redistribute, rebrand or ship the code or the compiled game. Third-party components and audio assets keep their own licenses; see the asset notices before any redistribution.
