@@ -15,3 +15,28 @@ else()
   target_compile_options(echodrive PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 install(TARGETS echodrive RUNTIME DESTINATION bin)
+
+# Unit tests for the systems that need no audio, no window and no Windows APIs.
+option(ECHODRIVE_BUILD_TESTS "Build the EchoDrive unit tests" ON)
+if(ECHODRIVE_BUILD_TESTS)
+  enable_testing()
+  add_executable(echodrive_tests
+    tests/test_main.cpp
+    src/localization.cpp
+    src/route.cpp
+    src/weather.cpp
+    src/vehicle_system.cpp
+    src/accessibility.cpp
+    src/economy.cpp
+    src/voice.cpp
+    src/content.cpp
+    src/regions.cpp
+  )
+  target_include_directories(echodrive_tests PRIVATE include third_party)
+  if(MSVC)
+    target_compile_options(echodrive_tests PRIVATE /W4 /permissive-)
+  else()
+    target_compile_options(echodrive_tests PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+  add_test(NAME echodrive_tests COMMAND echodrive_tests)
+endif()
